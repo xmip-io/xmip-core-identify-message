@@ -3,7 +3,7 @@ name = "xmip-core-identify-message"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-identify-message"
+repository = "https://github.com/xmip-io/xmip-core-identify-message"
 description = "Identify by message: reads one named property of the Message's context and calls it the claim, detected and unproven. A xmip-core-identify technology."
 publish.workspace = true
 
