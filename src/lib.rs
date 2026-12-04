@@ -24,6 +24,21 @@ use message::Message;
 use xcore::Mechanism;
 use xcore::ScalarValue;
 
+/// The mechanism this module implements, declared here.
+///
+/// One named property of the Message's context: an EDI sender id promoted
+/// earlier, a routing key. **Identifies. Does not authenticate.**
+#[must_use]
+pub fn mechanism() -> Mechanism {
+    Mechanism::declare(
+        env!("CARGO_PKG_NAME"),
+        "message",
+        xcore::IdentityClass::SharedSecret,
+        xcore::Layer::Message,
+        xcore::Assurance::Identifies,
+    )
+}
+
 /// The evidence name carrying the key the claim was read from.
 pub const PROPERTY: &str = "message.property";
 
@@ -49,7 +64,7 @@ impl MessageProperty {
 
 impl MessageIdentifier for MessageProperty {
     fn mechanism(&self) -> Mechanism {
-        xcore::mechanism::message()
+        crate::mechanism()
     }
 
     fn identify(&self, message: &Message) -> Result<Option<Presented>, IdentifyError> {
