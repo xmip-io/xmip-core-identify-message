@@ -64,7 +64,7 @@ impl MessageProperty {
 
 impl MessageIdentifier for MessageProperty {
     fn mechanism(&self) -> Mechanism {
-        crate::mechanism()
+        mechanism()
     }
 
     fn identify(&self, message: &Message) -> Result<Option<Presented>, IdentifyError> {
