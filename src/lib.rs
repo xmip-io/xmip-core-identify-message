@@ -64,7 +64,7 @@ impl MessageProperty {
 
 impl MessageIdentifier for MessageProperty {
     fn mechanism(&self) -> Mechanism {
-        crate::mechanism()
+        mechanism()
     }
 
     fn identify(&self, message: &Message) -> Result<Option<Presented>, IdentifyError> {
@@ -123,8 +123,8 @@ mod tests {
 
         let claim = MessageProperty::new("edi.x12.isa06")
             .identify(&message(context))
-            .expect("read")
-            .expect("a claim");
+            .expect("the message should be read")
+            .expect("the message should carry a claim");
 
         assert_eq!(claim.value, "PARTYX");
         assert_eq!(claim.established, Established::Detected);
@@ -144,7 +144,7 @@ mod tests {
         assert!(
             MessageProperty::new("edi.x12.isa06")
                 .identify(&message(context))
-                .expect("read")
+                .expect("the message should be read")
                 .is_none()
         );
     }
@@ -155,8 +155,8 @@ mod tests {
 
         let claim = MessageProperty::new("party.number")
             .identify(&message(context))
-            .expect("read")
-            .expect("a claim");
+            .expect("the message should be read")
+            .expect("the message should carry a claim");
 
         assert_eq!(claim.value, "42");
     }
@@ -168,7 +168,7 @@ mod tests {
 
         let failure = MessageProperty::new("blob")
             .identify(&message(context))
-            .expect_err("binary");
+            .expect_err("a binary property should be refused");
 
         assert!(failure.message.contains("`blob` is binary"), "{failure}");
     }
@@ -179,7 +179,7 @@ mod tests {
 
         let failure = MessageProperty::new("sender")
             .identify(&message(context))
-            .expect_err("empty");
+            .expect_err("an empty property should be refused");
 
         assert!(failure.message.contains("names nobody"), "{failure}");
     }
